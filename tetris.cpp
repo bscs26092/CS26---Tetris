@@ -1,21 +1,80 @@
+//BSCS26092
 #include "picture.h"
 #include "helper.h"
+#include "raylib.h"
 #include <iostream>
 using namespace std;
 
 Picture img; // Draw everything into this Picture and display() will show it in a window.
+void pix(Picture&img,int x1,int y1,int r,int g,int b)
+{
+   int row=y1;
+   while(row<y1+30)
+   {
+    int col=x1;
+    while(col<x1+30)
+    {
+    img.pic[row][col][0]=r;
+    img.pic[row][col][1]=g;
+    img.pic[row][col][2]=b;
+    col++;
+    }
+   row++;
+  }
 
-int main() {
+}
+int main()
+{
     img.W = 300;
     img.H = 600;
 
     cout << "Q: quit\n";
+int x = 0;
 
-    while (display(img, 60)) {
-        if (is_key_pressed('Q')) {
+while (x < img.W)
+{
+    int y = 0;
+    while (y < img.H)
+    {
+        img.pic[y][x][0] = 120;
+        img.pic[y][x][1] = 120;
+        img.pic[y][x][2] = 120;
+        y++;
+    }
+    x = x + 30;
+}
+int y = 0;
+
+while (y < img.H)
+{
+    int x = 0;
+    while (x < img.W)
+    {
+        img.pic[y][x][0] = 120;
+        img.pic[y][x][1] = 120;
+        img.pic[y][x][2] = 120;
+        x++;
+    }
+    y = y + 30;
+}
+    while (display(img, 60))
+     {
+        if (is_key_pressed('Q'))
+        {
             close_display();   // display() returns false next time, so the loop ends
         }
-        // Your game goes here.
+        if(is_key_pressed('J'))
+        {
+            pix(img,30,30,255,255,255);
+            pix(img,60,30,255,255,255);
+        }
+        if(is_key_pressed(32))
+        {
+            pix(img,60,30,0,0,0);
+            pix(img,30,30,255,255,255);
+            pix(img,30,60,255,255,255);
+        }
+        
     }
 
     return 0;
