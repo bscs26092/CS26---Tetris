@@ -6,7 +6,7 @@
 using namespace std;
 
 Picture img; // Draw everything into this Picture and display() will show it in a window.
-void pix(Picture&img,int x1,int y1,int r,int g,int b)
+void block(Picture&img,int x1,int y1,int r,int g,int b)
 {
    int row=y1;
    while(row<y1+30)
@@ -27,10 +27,11 @@ int main()
 {
     img.W = 300;
     img.H = 600;
-
+bool change=false;
     cout << "Q: quit\n";
-int x = 0;
-
+    while (display(img, 60))
+     {
+        int x = 0;
 while (x < img.W)
 {
     int y = 0;
@@ -57,24 +58,27 @@ while (y < img.H)
     }
     y = y + 30;
 }
-    while (display(img, 60))
-     {
         if (is_key_pressed('Q'))
         {
             close_display();   // display() returns false next time, so the loop ends
         }
         if(is_key_pressed('J'))
         {
-            pix(img,30,30,255,255,255);
-            pix(img,60,30,255,255,255);
+            block(img,30,30,255,255,255);
+            block(img,60,30,255,255,255);
+            block(img,90,30,255,255,255);
+            block(img,120,30,255,255,255);
         }
         if(is_key_pressed(32))
         {
-            pix(img,60,30,0,0,0);
-            pix(img,30,30,255,255,255);
-            pix(img,30,60,255,255,255);
+            block(img,60,30,0,0,0);
+             block(img,90,30,0,0,0);
+            block(img,120,30,0,0,0);
+            block(img,30,30,255,255,255);
+            block(img,30,60,255,255,255);
+            block(img,30,90,255,255,255);
+            block(img,30,120,255,255,255);
         }
-        
     }
 
     return 0;
