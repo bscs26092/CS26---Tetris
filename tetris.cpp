@@ -6,13 +6,13 @@
 using namespace std;
 
 Picture img; // Draw everything into this Picture and display() will show it in a window.
-void block(Picture&img,int x1,int y1,int r,int g,int b)
+void blockI(Picture&img,int x1,int y1,int r,int g,int b)
 {
    int row=y1;
    while(row<y1+30)
    {
     int col=x1;
-    while(col<x1+30)
+    while(col<x1+120)
     {
     img.pic[row][col][0]=r;
     img.pic[row][col][1]=g;
@@ -21,20 +21,57 @@ void block(Picture&img,int x1,int y1,int r,int g,int b)
     }
    row++;
   }
-
 }
-int main()
+void block(Picture& img,int x1,int y1,int r,int g,int b)
 {
-    img.W = 300;
-    img.H = 600;
-bool change=false;
-    cout << "Q: quit\n";
-    while (display(img, 60))
-     {
-        int x = 0;
+    int row=y1;
+    while(row<y1+60)
+    {
+        int col=x1;
+        while(col<x1+60)
+        {
+            img.pic[row][col][0]=r;
+            img.pic[row][col][1]=g;
+            img.pic[row][col][2]=b;
+            col++;
+        }
+        row++;
+    }
+}
+void blockZ(Picture& img,int x1,int y1,int r,int g,int b)
+{
+    int rowm=y1-30;
+    while(rowm<y1)
+    {
+        int colm=x1-30;
+        while(colm<x1)
+        {
+            img.pic[rowm][colm][0]=r;
+            img.pic[rowm][colm][1]=g;
+            img.pic[rowm][colm][2]=b;
+            colm++;
+        }
+        rowm++;
+    }
+    int row=y1;
+    while(row<y1+60)
+    {
+        int col=x1;
+        while(col<x1+60)
+         {
+            img.pic[row][col][0]=r;
+            img.pic[row][col][1]=g;
+            img.pic[row][col][2]=b;
+            col++;
+        }
+        row++;
+    }
+}
+void grid(int x,int y)
+{
 while (x < img.W)
 {
-    int y = 0;
+     y = 0;
     while (y < img.H)
     {
         img.pic[y][x][0] = 120;
@@ -44,40 +81,52 @@ while (x < img.W)
     }
     x = x + 30;
 }
-int y = 0;
+int y1 = 0;
 
-while (y < img.H)
+while (y1 < img.H)
 {
-    int x = 0;
-    while (x < img.W)
+    int x1 = 0;
+    while (x1 < img.W)
     {
-        img.pic[y][x][0] = 120;
-        img.pic[y][x][1] = 120;
-        img.pic[y][x][2] = 120;
-        x++;
+        img.pic[y1][x1][0] = 120;
+        img.pic[y1][x1][1] = 120;
+        img.pic[y1][x1][2] = 120;
+        x1++;
     }
-    y = y + 30;
+    y1 = y1 + 30;
 }
+}
+void shift(Picture&img,int x, int y,int r,int g,int b)
+{
+    int row=y+30;
+    int col=x+30;
+    blockI(img,row,col,r,g,b);
+}
+int main()
+{
+    img.W = 300;
+    img.H = 600;
+bool change=false;
+    cout << "Q: quit\n";
+    while (display(img, 60))
+     {
+       grid(0,0);
+
         if (is_key_pressed('Q'))
         {
             close_display();   // display() returns false next time, so the loop ends
         }
-        if(is_key_pressed('J'))
+        if(is_key_pressed('E'))
         {
-            block(img,30,30,255,255,255);
+            blockI(img,30,30,255,255,255);
+        }
+        if(is_key_pressed('K'))
+        {
             block(img,60,30,255,255,255);
-            block(img,90,30,255,255,255);
-            block(img,120,30,255,255,255);
         }
         if(is_key_pressed(32))
         {
-            block(img,60,30,0,0,0);
-             block(img,90,30,0,0,0);
-            block(img,120,30,0,0,0);
-            block(img,30,30,255,255,255);
-            block(img,30,60,255,255,255);
-            block(img,30,90,255,255,255);
-            block(img,30,120,255,255,255);
+            blockI(img,60,30,0,0,0);
         }
     }
 
