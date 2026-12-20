@@ -1,509 +1,657 @@
-//BSCS26092
+
+// BSCS26092
+
+// Text function is not working, So wasn't able to display any text on screen.
 #include "picture.h"
 #include "helper.h"
 #include "raylib.h"
 #include <iostream>
 using namespace std;
 
-Picture img; // Draw everything into this Picture and display() will show it in a window.
- int D=1;
-void blockI(Picture&img,int& x1,int y1,int r,int g,int b)
-{
-   int row=y1;
-   while(row<y1+30)
-   {
-    int col=x1;
-    while(col<x1+120)
-    {
-    img.pic[row][col][0]=r;
-    img.pic[row][col][1]=g;
-    img.pic[row][col][2]=b;
-    col++;
-    }
-   row++;
-  }
-}
-void block(Picture& img,int x1,int y1,int r,int g,int b)
-{
-    int row=y1-30;
-    while(row<y1+30)
-    {
-        int col=x1;
-        while(col<x1+60)
-        {
-            img.pic[row][col][0]=r;
-            img.pic[row][col][1]=g;
-            img.pic[row][col][2]=b;
-            col++;
-        }
-        row++;
-    }
-}
-void blockZ(Picture& img,int x1,int y1,int r,int g,int b)
-{
-    int rowm=y1-30;
-    while(rowm<y1)
-    {
-        int colm=x1+30;
-        while(colm<x1+90)
-        {
-            img.pic[rowm][colm][0]=r;
-            img.pic[rowm][colm][1]=g;
-            img.pic[rowm][colm][2]=b;
-            colm++;
-        }
-        rowm++;
-    }
-    int row=y1;
-    while(row<y1+30)
-    {
-        int col=x1;
-        while(col<x1+60)
-         {
-            img.pic[row][col][0]=r;
-            img.pic[row][col][1]=g;
-            img.pic[row][col][2]=b;
-            col++;
-        }
-        row++;
-    }
-}
-void blockM(Picture& img,int x4,int y4,int r,int g,int b)
-{
-    int rown=y4;
-    while(rown<y4+30)
-    {
-        int coln=x4;
-        while(coln<x4+60)
-        {
-            img.pic[rown][coln][0]=r;
-            img.pic[rown][coln][1]=g;
-            img.pic[rown][coln][2]=b;
-            coln++;
-        }
-        rown++;
-    }
-    int rowm=y4;
-    while(rowm<y4+30)
-    {
-        int colm=x4-30;
-        while(colm<x4)
-        {
-            img.pic[rowm][colm][0]=r;
-            img.pic[rowm][colm][1]=g;
-            img.pic[rowm][colm][2]=b;
-            colm++;
-        }
-        rowm++;
-    }
-    int row1=y4-30;
-    while(row1<y4)
-    {
-       int col1=x4;
-       while(col1<x4+30)
-       {
-            img.pic[row1][col1][0]=r;
-            img.pic[row1][col1][1]=g;
-            img.pic[row1][col1][2]=b;
-            col1++;
-       }
-       row1++;
-    }
-}
-void autoDrop(Picture& img, int& x, int& y, int r, int g, int b,bool &landed)
-{
-     static float timer = 0;
-    if(!landed)
-    {
-         if(is_key_down(264))
-        {
-    timer += GetFrameTime();
-    if (timer >= 0.05)
-    {
-        if (y + 30 < img.H)
-        {
-            y += 30;
-        }
-        else
-        {
-            landed=true;
-        }
-        timer = 0;
-        }
-    }
-    timer += GetFrameTime();
-    if (timer >= 0.5)
-    {
-        if (y + 30 < img.H)
-        {
-            y += 30;
-        }
-        else
-        {
-            landed=true;
-        }
-        timer = 0;
-    }
-}
-blockI(img, x, y, r, g, b);
-}
-void autoDrop1(Picture& img, int x2, int& y2, int r, int g, int b,bool &landed)
-{
-     static float timer = 0;
-    if(!landed)
-    {
-         if(is_key_down(264))
-        {
-    timer += GetFrameTime();
-    if (timer >= 0.05)
-    {
-        if (y2 + 30 < img.H)
-        {
-            y2 += 30;
-        }
-        else
-        {
-            landed=true;
-        }
-        timer = 0;
-        }
-    }
-    timer += GetFrameTime();
-    if (timer >= 0.5)
-    {
-        if (y2+60  < img.H)
-        {
-            y2 += 30;
-        }
-        else
-        {
-            landed=true;
-        }
-        timer = 0;
-    }
-}
-blockZ(img, x2, y2, r, g, b);
-}
-void autoDrop2(Picture& img, int x3, int& y3, int r, int g, int b,bool &landed)
-{
-     static float timer = 0;
-    if(!landed)
-    {
-         if(is_key_down(264))
-        {
-    timer += GetFrameTime();
-    if (timer >= 0.05)
-    {
-        if (y3 + 30 < img.H)
-        {
-            y3 += 30;
-        }
-        else
-        {
-            landed=true;
-        }
-        timer = 0;
-        }
-    }
-    timer += GetFrameTime();
-    if (timer >= 0.5)
-    {
-        if (y3+60  < img.H)
-        {
-            y3 += 30;
-        }
-        else
-        {
-            landed=true;
-        }
-        timer = 0;
-    }
-}
-block(img,x3,y3,r,g,b);
-}
-void autoDrop3(Picture& img, int x4, int& y4, int r, int g, int b,bool &landed)
-{
-     static float timer = 0;
-    if(!landed)
-    {
-         if(is_key_down(264))
-        {
-    timer += GetFrameTime();
-    if (timer >= 0.05)
-    {
-        if (y4 + 30 < img.H)
-        {
-            y4 += 30;
-        }
-        else
-        {
-            landed=true;
-        }
-        timer = 0;
-        }
-    }
-    timer += GetFrameTime();
-    if (timer >= 0.5)
-    {
-        if (y4+60 <= img.H)
-        {
-            y4 += 30;
-        }
-        else
-        {
-            landed=true;
-        }
-        timer = 0;
-    }
-}
-blockM(img,x4,y4,r,g,b);
-}
-void grid(int x,int y)
-{
-while (x < img.W)
-{
-     y = 0;
-    while (y < img.H)
-    {
-        img.pic[y][x][0] = 120;
-        img.pic[y][x][1] = 120;
-        img.pic[y][x][2] = 120;
-        y++;
-    }
-    x = x + 30;
-}
-int y1 = 0;
+Picture img;
+bool gameStarted = false;
 
-while (y1 < img.H)
+int board[20][10] = {0};
+int piece[4][4];
+void startScreen()
 {
-    int x1 = 0;
-    while (x1 < img.W)
+    int row = 0;
+    while (row < img.H)
     {
-        img.pic[y1][x1][0] = 120;
-        img.pic[y1][x1][1] = 120;
-        img.pic[y1][x1][2] = 120;
-        x1++;
-    }
-    y1 = y1 + 30;
-}
-}
-void shiftR(int& x)
- {
-    if(D==1)
-    {
-    if(x+120<img.W)
-    {
-        x=x+30;
-    }
-    }
-    if(D==2)
-    {
-        if(x+90<img.W)
+        int col = 0;
+        while (col < img.W)
         {
-            x=x+30;
+            img.pic[row][col][0] = 15;
+            img.pic[row][col][1] = 15;
+            img.pic[row][col][2] = 35;
+            col++;
         }
+        row++;
     }
-    if(D==3)
+    int x=0;
+    while(x<img.H)
     {
-        if(x+60<img.W)
+        int y=0;
+        while(y<img.W)
         {
-            x=x+30;
+            img.pic[x][y][0] = 120;
+            img.pic[x][y][1] = 120;
+            img.pic[x][y][2] = 120;
+            y++;
         }
+        x+=30;
     }
-    if(D==4)
+      x=0;
+    while(x<img.H)
     {
-        if(x+60<img.W)
+        int y=0;
+        while(y<img.W)
         {
-            x=x+30;
+            img.pic[x][y][0] = 120;
+            img.pic[x][y][1] = 120;
+            img.pic[x][y][2] = 120;
+            y+=30;
         }
+        x++;;
     }
+      x=510;
+    while(x<img.H)
+    {
+        int y=0;
+        while(y<img.W-270)
+        {
+            img.pic[x][y][0] = 255;
+            img.pic[x][y][1] = 0;
+            img.pic[x][y][2] = 0;
+            y++;
+        }
+        x++;
+    }
+      x=570;
+    while(x<img.H)
+    {
+        int y=30;
+        while(y<img.W-200)
+        {
+            img.pic[x][y][0] = 255;
+            img.pic[x][y][1] = 0;
+            img.pic[x][y][2] = 0;
+            y++;
+        }
+        x++;
+    }
+      x=0;
+    while(x<img.H-510)
+    {
+        int y=0;
+        while(y<img.W-270)
+        {
+            img.pic[x][y][0] = 0;
+            img.pic[x][y][1] = 255;
+            img.pic[x][y][2] = 0;
+            y++;
+        }
+        x++;
+    }
+      x=0;
+    while(x<img.H-570)
+    {
+        int y=0;
+        while(y<img.W-210)
+        {
+            img.pic[x][y][0] = 0;
+            img.pic[x][y][1] = 255;
+            img.pic[x][y][2] = 0;
+            y++;
+        }
+        x++;
+    }
+      x=570;
+    while(x<img.H)
+    {
+        int y=210;
+        while(y<img.W)
+        {
+            img.pic[x][y][0] = 0;
+            img.pic[x][y][1] = 0;
+            img.pic[x][y][2] = 255;
+            y++;
+        }
+        x++;
+    }
+      x=510;
+    while(x<img.H)
+    {
+        int y=270;
+        while(y<img.W)
+        {
+            img.pic[x][y][0] = 0;
+            img.pic[x][y][1] = 0;
+            img.pic[x][y][2] = 255;
+            y++;
+        }
+        x++;
+    }
+     x=0;
+    while(x<img.H-570)
+    {
+        int y=210;
+        while(y<img.W)
+        {
+            img.pic[x][y][0] = 255;
+            img.pic[x][y][1] = 255;
+            img.pic[x][y][2] = 0;
+            y++;
+        }
+        x++;
+    }
+     x=0;
+    while(x<img.H-510)
+    {
+        int y=270;
+        while(y<img.W)
+        {
+            img.pic[x][y][0] = 255;
+            img.pic[x][y][1] = 255;
+            img.pic[x][y][2] = 0;
+            y++;
+        }
+        x++;
+    }
+
 }
-void shiftL(int& x)
+int shapes[7][4][4] =
+{ 
+    // I BLOCK
+    {
+        {0,0,0,0},
+        {1,1,1,1},
+        {0,0,0,0},
+        {0,0,0,0}
+    },
+
+    // Z BLOCK
+    {
+        {1,1,0,0},
+        {0,1,1,0},
+        {0,0,0,0},
+        {0,0,0,0}
+    },
+
+    // SQUARE BLOCK
+    {
+        {1,1,0,0},
+        {1,1,0,0},
+        {0,0,0,0},
+        {0,0,0,0}
+    },
+
+    // M / T BLOCK
+    {
+        {0,1,0,0},
+        {1,1,1,0},
+        {0,0,0,0},
+        {0,0,0,0}
+    },
+
+    // L BLOCK
+    {
+        {0,0,1,0},
+        {1,1,1,0},
+        {0,0,0,0},
+        {0,0,0,0}
+    },
+
+    // J BLOCK
+    {
+        {1,0,0,0},
+        {1,1,1,0},
+        {0,0,0,0},
+        {0,0,0,0}
+    },
+
+    // S BLOCK
+    {
+        {0,1,1,0},
+        {1,1,0,0},
+        {0,0,0,0},
+        {0,0,0,0}
+    }
+};
+
+int red[7]   = {0,0,255,180,255,50,0};
+int green[7] = {220,255,220,0,140,100,255};
+int blue[7]  = {255,50,0,255,0,255,100};
+
+int x = 3;
+int y = 0;
+int type = 0;
+int nextBlock = 0;
+int score = 0;
+
+bool landed = false;
+bool gameOver = false;
+
+double timer = 0;
+
+// MAKE A NEW BLOCK
+void newBlock()
 {
-    if(D==1)
+    type = nextBlock;
+
+    nextBlock++;
+
+    if (nextBlock == 7)
     {
-    if(x>=30)
-    {
-        x=x-30;
+        nextBlock = 0;
     }
-    }
-    if(D==2)
+
+    int row = 0;
+
+    while (row < 4)
     {
-        if(x>=30)
+        int col = 0;
+
+        while (col < 4)
         {
-            x=x-30;
+            piece[row][col] = shapes[type][row][col];
+            col++;
         }
+
+        row++;
     }
-    if(D==3)
+
+    x = 3;
+    y = 0;
+
+    landed = false;
+}
+
+// CHECK IF BLOCK CAN MOVE
+bool canMove(int newX, int newY, int test[4][4])
+{
+    int row = 0;
+
+    while (row < 4)
     {
-        if(x>=30)
+        int col = 0;
+
+        while (col < 4)
         {
-            x=x-30;
+            if (test[row][col] == 1)
+            {
+                int bx = newX + col;
+                int by = newY + row;
+
+                if (bx < 0)
+                    return false;
+
+                if (bx >= 10)
+                    return false;
+
+                if (by >= 20)
+                    return false;
+
+                if (by >= 0)
+                {
+                    if (board[by][bx] != 0)
+                        return false;
+                }
+            }
+
+            col++;
         }
+
+        row++;
     }
-    if(D==4)
+
+    return true;
+}
+void rotateBlock()
+{
+    int temp[4][4];
+
+    int row = 0;
+
+    while (row < 4)
     {
-        if(x>30)
+        int col = 0;
+
+        while (col < 4)
         {
-            x=x-30;
+            temp[row][col] = piece[3 - col][row];
+            col++;
+        }
+
+        row++;
+    }
+
+    if (canMove(x, y, temp))
+    {
+        row = 0;
+
+        while (row < 4)
+        {
+            int col = 0;
+
+            while (col < 4)
+            {
+                piece[row][col] = temp[row][col];
+                col++;
+            }
+
+            row++;
         }
     }
 }
-int x=120,x2=120,x3=120,x4=120;
-int y=120,y2=120,y3=120,y4=120;
+void saveBlock()
+{
+    int row = 0;
+
+    while (row < 4)
+    {
+        int col = 0;
+
+        while (col < 4)
+        {
+            if (piece[row][col] == 1)
+            {
+                int bx = x + col;
+                int by = y + row;
+
+                if (by >= 0)
+                {
+                    board[by][bx] = type + 1;
+                }
+            }
+
+            col++;
+        }
+
+        row++;
+    }
+}
+void clearLines()
+{
+    int row = 19;
+
+    while (row >= 0)
+    {
+        bool full = true;
+
+        int col = 0;
+
+        while (col < 10)
+        {
+            if (board[row][col] == 0)
+            {
+                full = false;
+            }
+
+            col++;
+        }
+
+        if (full)
+        {
+            int r = row;
+
+            while (r > 0)
+            {
+                col = 0;
+
+                while (col < 10)
+                {
+                    board[r][col] = board[r - 1][col];
+                    col++;
+                }
+
+                r--;
+            }
+
+            col = 0;
+
+            while (col < 10)
+            {
+                board[0][col] = 0;
+                col++;
+            }
+
+            score = score + 100;
+
+            cout << "Score: " << score << endl;
+        }
+        else
+        {
+            row--;
+        }
+    }
+}
+void drawCell(int cellX, int cellY, int r, int g, int b)
+{
+    int startX = cellX * 30;
+    int startY = cellY * 30;
+
+    int row = startY;
+
+    while (row < startY + 30)
+    {
+        int col = startX;
+
+        while (col < startX + 30)
+        {
+            img.pic[row][col][0] = r;
+            img.pic[row][col][1] = g;
+            img.pic[row][col][2] = b;
+
+            col++;
+        }
+
+        row++;
+    }
+}
+void drawGame()
+{
+    int row = 0;
+    while (row < img.H)
+    {
+        int col = 0;
+        while (col < img.W)
+        {
+            img.pic[row][col][0] = 15;
+            img.pic[row][col][1] = 15;
+            img.pic[row][col][2] = 35;
+
+            col++;
+        }
+        row++;
+    }
+    row = 0;
+    while (row < 20)
+    {
+        int col = 0;
+        while (col < 10)
+        {
+            if (board[row][col] != 0)
+            {
+                int t = board[row][col] - 1;
+                drawCell(col, row,
+                    red[t], green[t], blue[t]);
+            }
+            col++;
+        }
+        row++;
+    }
+    if (!gameOver)
+    {
+        row = 0;
+        while (row < 4)
+        {
+            int col = 0;
+            while (col < 4)
+            {
+                if (piece[row][col] == 1)
+                {
+                    drawCell(x + col, y + row,
+                        red[type], green[type], blue[type]);
+                }
+                col++;
+            }
+            row++;
+        }
+    }
+    int gx = 0;
+    while (gx < img.W)
+    {
+        row = 0;
+        while (row < img.H)
+        {
+            img.pic[row][gx][0] = 70;
+            img.pic[row][gx][1] = 70;
+            img.pic[row][gx][2] = 90;
+
+            row++;
+        }
+        gx = gx + 30;
+    }
+    int gy = 0;
+    while (gy < img.H)
+    {
+        int col = 0;
+        while (col < img.W)
+        {
+            img.pic[gy][col][0] = 70;
+            img.pic[gy][col][1] = 70;
+            img.pic[gy][col][2] = 90;
+
+            col++;
+        }
+        gy = gy + 30;
+    }
+}
+void restartGame()
+{
+    int row = 0;
+    while (row < 20)
+    {
+        int col = 0;
+        while (col < 10)
+        {
+            board[row][col] = 0;
+            col++;
+        }
+        row++;
+    }
+    score = 0;
+    nextBlock = 0;
+    gameOver = false;
+    timer = get_time();
+    newBlock();
+}
+
 int main()
 {
     img.W = 300;
     img.H = 600;
-bool change=false;
-    cout << "Q: quit\n";
-    bool landed=false;
-    while (display(img, 60))
-     {
-         if(D==1)
+    cout << "WELCOME TO TETRIS!" << endl;
+    cout<<"Press Enter To Start"<<endl;
+    cout << "Left arrow  - Move left" << endl;
+    cout << "Right arrow - Move right" << endl;
+    cout << "Down arrow  - Move down" << endl;
+    cout << "Up arrow    - Rotate" << endl;
+    cout << "Q           - Quit" << endl;
+    cout << "R           - Restart" << endl;
+    timer = get_time();
+
+
+while (display(img, 60))
+{
+     if (!gameStarted)
+    {
+        startScreen();
+    
+        if (is_key_pressed(257)) // ENTER
         {
-        int row=0;
-        while(row<img.H)
-        {
-            int col=0;
-            while(col<img.W)
-            {
-                img.pic[row][col][0]=0;
-                img.pic[row][col][1]=0;
-                img.pic[row][col][2]=0;
-                col++;
-            }
-            row++;
+            gameStarted = true;
+            newBlock();
+            timer = get_time();
         }
-          grid(0,0);
-          autoDrop(img,x,y,255,0,0,landed);
-          blockI(img,x,y,255,0,0);
-          if(landed==true)
-            {
-            landed=false;
-            D=2;
-             }
-        }
- if(D==2)
- {
-        int row=0;
-        while(row<img.H)
-        {
-            int col=0;
-            while(col<img.W)
-            {
-                img.pic[row][col][0]=0;
-                img.pic[row][col][1]=0;
-                img.pic[row][col][2]=0;
-                col++;
-            }
-            row++;
-        }
-         blockI(img,x,y,255,0,0);
-       grid(0,0);
- autoDrop1(img,x2,y2,0,255,0,landed);
- if(landed==true)
- {
-    landed=false;
-    D=3;
- }
- }
-      if(D==3)
- {
-        int row=0;
-        while(row<img.H)
-        {
-            int col=0;
-            while(col<img.W)
-            {
-                img.pic[row][col][0]=0;
-                img.pic[row][col][1]=0;
-                img.pic[row][col][2]=0;
-                col++;
-            }
-            row++;
-        }
-         blockI(img,x,y,255,0,0);
-         blockZ(img,x2,y2,0,255,0);
-        grid(0,0);
-        autoDrop2(img,x3,y3,0,0,255,landed);
-        if(landed==true)
- {
-    landed=false;
-    D=4;
- }
-}
-    if(D==4)
- {
-        int row=0;
-        while(row<img.H)
-        {
-            int col=0;
-            while(col<img.W)
-            {
-                img.pic[row][col][0]=0;
-                img.pic[row][col][1]=0;
-                img.pic[row][col][2]=0;
-                col++;
-            }
-            row++;
-        }
-         blockI(img,x,y,255,0,0);
-         blockZ(img,x2,y2,0,255,0);
-         block(img,x3,y3,0,0,255);
-        grid(0,0);
-        autoDrop3(img,x4,y4,255,0,255,landed);
-          if(landed==true)
- {
-    landed=false;
-    D=5;
- }
+        continue;
     }
         if (is_key_pressed('Q'))
         {
-            close_display();   // display() returns false next time, so the loop ends
+            close_display();
         }
-      if(is_key_pressed(262))
-      {
-        if(D==1 && !landed)
+        if (gameOver)
         {
-            shiftR(x);
+            if (is_key_pressed('R'))
+            {
+                restartGame();
+            }
         }
-        if(D==2&& !landed)
+        if (!gameOver)
         {
-            shiftR(x2);
+            if (is_key_pressed(263))
+            {
+                if (canMove(x - 1, y, piece))
+                {
+                    x--;
+                }
+            }
+            if (is_key_pressed(262))
+            {
+                if (canMove(x + 1, y, piece))
+                {
+                    x++;
+                }
+            }
+            if (is_key_pressed(265))
+            {
+                rotateBlock();
+            }
+            if (is_key_pressed(264))
+            {
+                if (canMove(x, y + 1, piece))
+                {
+                    y++;
+                }
+                else
+                {
+                    landed = true;
+                }
+            }
+            if (get_time() - timer >= 0.5)
+            {
+                if (canMove(x, y + 1, piece))
+                {
+                    y++;
+                }
+                else
+                {
+                    landed = true;
+                }
+                timer = get_time();
+            }
+            if (landed)
+            {
+                saveBlock();
+                clearLines();
+                newBlock();
+                if (!canMove(x, y, piece))
+                {
+                    gameOver = true;
+                    cout << "GAME OVER!" << endl;
+                    cout << "Final score: " << score << endl;
+                    cout << "Press R to restart." << endl;
+                }
+                timer = get_time();
+            }
         }
-        if(D==3 && !landed)
-        {
-            shiftR(x3);
-        }
-        if(D==4 && !landed)
-        {
-            shiftR(x4);
-        }
-      }
-      if(is_key_pressed(263))
-      {
-        if(D==1 && !landed)
-        {
-            shiftL(x);
-        }
-         if(D==2 && !landed)
-        {
-            shiftL(x2);
-        }
-        if(D==3 && !landed)
-        {
-            shiftL(x3);
-        }
-        if(D==4 && !landed)
-        {
-            shiftL(x4);
-        }
-    }
+          
+        drawGame();
     }
     return 0;
 }
+
 
 
 /*
